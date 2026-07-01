@@ -122,6 +122,76 @@ void _onKeyPress(String key) {
     );
   }
 
+  void _showRulesDialog(BuildContext context) {
+    showDialog(
+      context: context,
+      builder: (context) => AlertDialog(
+        backgroundColor: const Color(0xFF312A2C), // Cor de fundo do pop-up
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+        title: const Text('Como Jogar', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
+        content: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Text(
+                'Descubra a palavra secreta relacionada SOMENTE ao MUNDO DOS PATOS. Você tem 6 tentativas!', 
+                style: TextStyle(color: Colors.white, fontSize: 16)
+              ),
+              const SizedBox(height: 24),
+              const Text('Exemplos:', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
+              const SizedBox(height: 12),
+          
+              _buildRuleRow('P', const Color(0xFF3AA394), 'A letra P faz parte da palavra e está na posição correta.'),
+              const SizedBox(height: 12),
+
+              _buildRuleRow('A', const Color(0xFFD3AD69), 'A letra A faz parte da palavra, mas em outra posição.'),
+              const SizedBox(height: 12),
+
+              _buildRuleRow('T', const Color(0xFF4C4347), 'A letra T não faz parte da palavra.'),
+              
+              const SizedBox(height: 24),
+              const Text(
+                'Dica: As palavras podem variar de 4 a 15 letras!', 
+                style: TextStyle(color: Colors.white, fontStyle: FontStyle.italic)
+              ),
+            ],
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: const Text('QUACK! ENTENDI.', style: TextStyle(color: Color(0xFF3AA394), fontWeight: FontWeight.bold)),
+          )
+        ],
+      ),
+    );
+  }
+
+  //desenha as regras coloridas
+  Widget _buildRuleRow(String letter, Color color, String explanation) {
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Container(
+          width: 36,
+          height: 36,
+          decoration: BoxDecoration(
+            color: color,
+            borderRadius: BorderRadius.circular(4),
+          ),
+          child: Center(
+            child: Text(letter, style: const TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.bold)),
+          ),
+        ),
+        const SizedBox(width: 12),
+        Expanded(
+          child: Text(explanation, style: const TextStyle(color: Colors.white, fontSize: 14)),
+        ),
+      ],
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -149,9 +219,19 @@ void _onKeyPress(String key) {
                 child: Column(
                   children: [
                     const SizedBox(height: 40),
-                    const Text(
-                      'PATO TERMO',
-                      style: TextStyle(fontSize: 36, fontWeight: FontWeight.bold, letterSpacing: 2, color: Colors.white),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        const SizedBox(width: 48), 
+                        const Text(
+                          'PATO TERMO',
+                          style: TextStyle(fontSize: 36, fontWeight: FontWeight.bold, letterSpacing: 2, color: Colors.white),
+                        ),
+                        IconButton(
+                          icon: const Icon(Icons.help_outline, color: Colors.white, size: 28),
+                          onPressed: () => _showRulesDialog(context),
+                        ),
+                      ],
                     ),
                     const SizedBox(height: 20),
                     Expanded(
